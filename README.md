@@ -1,62 +1,54 @@
-<div align="center">
+<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm sufiyanmmoodscoope</h1>
 
-<!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:5c7a67,100:39564a&height=165&section=header&text=sufiyanmMoodscoope&fontSize=42&fontColor=ffffff&fontAlignY=40&desc=Building%20things%20every%20day&descAlignY=62&descSize=16" width="100%" />
+<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
 
-<p>
-  <img src="https://komarev.com/ghpvc/?username=sufiyanmMoodscoope&style=flat-square&color=5c7a67&label=PROFILE+VIEWS" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/sufiyanmMoodscoope?style=flat-square&color=8fc22f&label=FOLLOWERS" alt="Followers" />
+## 📌 About Me
+- 💡 <em><em>✏️ A sentence about you and what you do.</em></em>
+
+## 📊 GitHub Stats & Trophies
+<p align="center">
+  <!-- <img src="https://www.gitskins.com/api/section/stats?username=sufiyanmmoodscoope&theme=github-dark&mode=dark" alt="sufiyanmmoodscoope's GitHub Stats" width="49%" /> -->
+  <img src="https://streak-stats.demolab.com/?user=sufiyanmmoodscoope&theme=nightowl&hide_border=true&cache_seconds=86400" alt="sufiyanmmoodscoope's GitHub Streak"  />
 </p>
 
-</div>
+<!-- <p align="center">
+  <img src="https://www.gitskins.com/api/section/stack?username=sufiyanmmoodscoope&theme=github-dark&mode=dark" alt="Top Languages" />
+</p> -->
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stats?username=sufiyanmmoodscoope&theme=github-dark&mode=dark" alt="sufiyanmmoodscoope's GitHub Trophies" />
+</p>
+<p align="center">
+  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=sufiyanmmoodscoope&theme=github-dark&mode=dark" alt="sufiyanmmoodscoope's Activity Graph" />
+</p>
 
----
+## 🛠️ Languages & Tools
 
-## 🌿 GitHub Activity
+> ## Programming Languages
+<p align="center">  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="48" height="48" style="margin: 4px;" /> </p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-activity/activity-calamansi-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-activity/activity-calamansi-light.svg" />
-    <img alt="Calamansi GitHub Activity" src="./profile-activity/activity-calamansi-dark.svg" width="100%" />
-  </picture>
-  <sub>Includes private contribution counts when <code>GH_TOKEN</code> is configured (private repo names stay hidden).</sub>
-</div>
+> ## Frontend
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="48" height="48" style="margin: 4px;" /> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" width="48" height="48" style="margin: 4px;" /></p>
 
----
+> ## Backend
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="48" height="48" style="margin: 4px;" /></p>
 
-## 🏙️ The City I Built This Year
+> ## Database
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="SQLite" width="48" height="48" style="margin: 4px;" /></p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-    <img alt="3D Contribution Skyline" src="./profile-3d-contrib/profile-night-view.svg" width="100%" />
-  </picture>
-  <sub>Every tower represents a day of contributions — taller bars mean more commits.</sub>
-</div>
+> ## DevOps & Cloud
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins" width="48" height="48" style="margin: 4px;" /></p>
 
----
+> ## Tools
+<p align="center"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="48" height="48" style="margin: 4px;" /> </p>
 
-## 📊 Population & Activity
+## 🔗 Connect with Me
+<p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jyotirmaybiswas.workspace@gmail.com&amp;su=Connecting%20with%20sufiyanmmoodscoope" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
 
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=sufiyanmMoodscoope&show_icons=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0e1611&title_color=b4e84c&icon_color=8fc22f&text_color=e2e8f0" alt="GitHub Stats" />
-  <img height="165" src="https://github-readme-streak-stats.herokuapp.com/?user=sufiyanmMoodscoope&theme=tokyonight&hide_border=true&background=0e1611&ring=b4e84c&fire=8fc22f&currStreakLabel=d9f2a6" alt="GitHub Streak" />
-</div>
-
----
-
-## 🚪 Visit & Connect
 
 <div align="center">
-  <a href="https://github.com/sufiyanmMoodscoope">
-    <img src="https://img.shields.io/badge/GitHub-sufiyanmMoodscoope-16221a?style=for-the-badge&logo=github&logoColor=d9f2a6" alt="GitHub" />
-  </a>
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-5c7a67?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:YOUR_EMAIL">
-    <img src="https://img.shields.io/badge/Email-Say%20Hello-8fc22f?style=for-the-badge&logo=gmail&logoColor=0e1611" alt="Email" />
-  </a>
+  <!---->
 </div>
+
+<p align="center"><sub>sufiyanmmoodscoope</sub></p>
+
+<p align="center"><sub>sufiyanmmoodscoope · <a href="https://www.gitskins.com/readme-generator?template=community-data-science-5h56">Data Science</a> template by <a href="https://www.gitskins.com/creators/Jyotirmay-ai">@Jyotirmay-ai</a> · generated with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub></p>
