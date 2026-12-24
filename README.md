@@ -1,65 +1,50 @@
-<div align="center">
+## Delivery pipeline
 
-<!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0045D5,100:0F172A&height=180&section=header&text=sufiyanmMoodscoope&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Building%20things%20every%20day%20•%20Contribution%20Skyline&descAlignY=58&descSize=16" width="100%" />
-
-<p>
-  <img src="https://komarev.com/ghpvc/?username=sufiyanmMoodscoope&style=flat-square&color=0045D5&label=PROFILE+VIEWS" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/sufiyanmMoodscoope?style=flat-square&color=FF5E00&label=FOLLOWERS" alt="Followers" />
+<p align="center">
+  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=sufiyanmmoodscoope"><img src="https://www.gitskins.com/api/section/hero?username=sufiyanmmoodscoope&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F194480207%3Fv%3D4" alt="sufiyanmmoodscoope hero visual" /></a>
 </p>
 
-</div>
+**sufiyanmmoodscoope** · Backend or systems engineer
 
----
+## Operating principles
 
-## 🏙️ The City I Built This Year
+<pre><code>ROLE        = Backend or systems engineer
+LOCATION    = remote
+PUBLIC_REPOS = 1
+COMMUNITY   = 2 followers</code></pre>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-    <img alt="3D Contribution Skyline" src="./profile-3d-contrib/profile-night-view.svg" width="100%" />
-  </picture>
-  <sub>Every tower represents a day of contributions — taller bars mean more commits.</sub>
-</div>
+Building useful things and learning in public.
 
----
+## Infrastructure shipped
 
-## 📊 Population & Activity
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/projects?username=sufiyanmmoodscoope&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F194480207%3Fv%3D4" alt="sufiyanmmoodscoope projects visual" />
+</p>
 
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=sufiyanmMoodscoope&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4C8DFF&icon_color=FF5E00&text_color=E2E8F0" alt="GitHub Stats" />
-  <img height="165" src="https://github-readme-streak-stats.herokuapp.com/?user=sufiyanmMoodscoope&theme=tokyonight&hide_border=true&background=0D1117&ring=4C8DFF&fire=FF5E00&currStreakLabel=4C8DFF" alt="GitHub Streak" />
-</div>
+## Uptime in motion
 
-<div align="center">
-  <img height="145" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sufiyanmMoodscoope&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4C8DFF&text_color=E2E8F0" alt="Top Languages" />
-</div>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/heatmap?username=sufiyanmmoodscoope&theme=github-dark" alt="sufiyanmmoodscoope contribution activity" />
+</p>
 
----
+## Service signals
 
-## 🗼 Landmarks
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stats?username=sufiyanmmoodscoope&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F194480207%3Fv%3D4" alt="sufiyanmmoodscoope stats visual" />
+</p>
 
-> Replace `YOUR_REPO_NAME` below with any repository you want to highlight.
+<p><code>768 contributions</code> · <code>3 day streak</code></p>
 
-<div align="center">
-  <a href="https://github.com/sufiyanmMoodscoope/YOUR_REPO_NAME">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=sufiyanmMoodscoope&repo=YOUR_REPO_NAME&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4C8DFF&icon_color=FF5E00" alt="Pinned Repository" />
-  </a>
-</div>
+## Platform toolkit
 
----
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white) `Batchfile`
 
-## 🚪 Visit & Connect
+## Keep it moving
 
-<div align="center">
-  <a href="https://github.com/sufiyanmMoodscoope">
-    <img src="https://img.shields.io/badge/GitHub-sufiyanmMoodscoope-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0045D5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:YOUR_EMAIL">
-    <img src="https://img.shields.io/badge/Email-Say%20Hello-FF5E00?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</div>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/social?username=sufiyanmmoodscoope&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F194480207%3Fv%3D4" alt="sufiyanmmoodscoope social visual" />
+</p>
+
+<a href="https://github.com/sufiyanmmoodscoope">GitHub</a>
+
+<p align="center"><sub>sufiyanmmoodscoope · <a href="https://www.gitskins.com/readme-generator?template=community-devops-remix-7hq3">DevOps Remix</a> template by <a href="https://www.gitskins.com/creators/thisisohan">@thisisohan</a>, a remix of <a href="https://www.gitskins.com/readme-generator?template=devops">DevOps</a> by GitSkins · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=sufiyanmmoodscoope">GitSkins</a></sub></p>
