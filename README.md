@@ -23,9 +23,6 @@
     <img alt="sufiyanmMoodscoope's 3D Contribution Skyline" src="./assets/skyline-light.svg" width="100%" />
   </picture>
 </p>
-<p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=sufiyanmmoodscoope&theme=github-dark&mode=dark" alt="sufiyanmmoodscoope's Activity Graph" />
-</p>
 
 ## 🛠️ Languages & Tools
 
