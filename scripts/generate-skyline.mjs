@@ -4,7 +4,6 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "sufiyanmMoodscoope";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const PALETTE = process.env.PALETTE || "github";
-const MODE = process.env.MODE || "3d";
 const SHOW_STATS = process.env.SHOW_STATS !== "false";
 const OUT_DIR = process.env.OUT_DIR || "assets";
 
@@ -195,15 +194,12 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
 
   const W = 880;
   const e = mode === "2d" ? 0 : 1;
-  const dYaw = mode === "3d-low" ? -0.18 : mode === "3d-steep" ? 0.12 : 0;
-  const dElev = mode === "3d-low" ? -0.2 : mode === "3d-steep" ? 0.25 : 0;
-  const hs = mode === "3d-tall" ? 1.55 : 1;
-  const cam = camera(e, dYaw, dElev);
+  const cam = camera(e, 0, 0);
   const { cs, sn, se, ce } = cam;
 
   const w = lerp(0.78, 0.9, e);
   const off = (1 - w) / 2;
-  const zs = grid.cells.map((c) => barHeight(c.count, grid.max, hs) * e);
+  const zs = grid.cells.map((c) => barHeight(c.count, grid.max, 1) * e);
 
   let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
   const add = (x, y, z) => {
@@ -250,6 +246,7 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
     return (ca.week + 0.5) * sn + (ca.day + 0.5) * cs - ((cb.week + 0.5) * sn + (cb.day + 0.5) * cs);
   });
 
+  // Emit in painter's order so 3D overlapping is always correct
   const parts = [];
   for (const i of order) {
     const c = grid.cells[i];
@@ -260,9 +257,14 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
     const p2x = px(x1, y1), p2y = py(x1, y1, z);
     const p3x = px(x0, y1), p3y = py(x0, y1, z);
     const tip = `${c.count} contribution${c.count === 1 ? "" : "s"} on ${c.date}`;
+    const delay = ((c.week / Math.max(1, grid.weeks - 1)) * 1.15 + (c.day / 6) * 0.14).toFixed(2);
+    const riseDist = e > 0 ? Math.min(28, 6 + z * 3.2).toFixed(1) : "0";
+    const pulse = c.level === 4 && e > 0 ? " peak" : "";
 
     if (e === 0) {
-      parts.push(`<rect x="${f1(p0x)}" y="${f1(p0y)}" width="${f1(p2x - p0x)}" height="${f1(p2y - p0y)}" rx="2.5" fill="${rgb(col)}"><title>${tip}</title></rect>`);
+      parts.push(
+        `<rect class="cell" style="animation-delay:${delay}s" x="${f1(p0x)}" y="${f1(p0y)}" width="${f1(p2x - p0x)}" height="${f1(p2y - p0y)}" rx="2.5" fill="${rgb(col)}"><title>${tip}</title></rect>`
+      );
     } else {
       const b3x = px(x0, y1), b3y = py(x0, y1, 0);
       const b2x = px(x1, y1), b2y = py(x1, y1, 0);
@@ -270,7 +272,9 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
       const ptsTop = `${f1(p0x)},${f1(p0y)} ${f1(p1x)},${f1(p1y)} ${f1(p2x)},${f1(p2y)} ${f1(p3x)},${f1(p3y)}`;
       const ptsLeft = `${f1(b3x)},${f1(b3y)} ${f1(b2x)},${f1(b2y)} ${f1(p2x)},${f1(p2y)} ${f1(p3x)},${f1(p3y)}`;
       const ptsRight = `${f1(b1x)},${f1(b1y)} ${f1(b2x)},${f1(b2y)} ${f1(p2x)},${f1(p2y)} ${f1(p1x)},${f1(p1y)}`;
-      parts.push(`<g><title>${tip}</title><polygon points="${ptsLeft}" fill="${rgb(col, 0.84)}"/><polygon points="${ptsRight}" fill="${rgb(col, 0.68)}"/><polygon points="${ptsTop}" fill="${rgb(col)}"/></g>`);
+      parts.push(
+        `<g class="bar${pulse}" style="--ry:${riseDist}px;animation-delay:${delay}s"><title>${tip}</title><polygon points="${ptsLeft}" fill="${rgb(col, 0.84)}"/><polygon points="${ptsRight}" fill="${rgb(col, 0.68)}"/><polygon points="${ptsTop}" fill="${rgb(col)}"/></g>`
+      );
     }
   }
 
@@ -311,9 +315,10 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
       statItems.forEach((st, idx) => {
         const x = padX + idx * colW;
         statsSvg.push(
+          `<g class="stat" style="animation-delay:${(0.15 + idx * 0.08).toFixed(2)}s">` +
           `<text x="${x}" y="${rowY}" font-size="11" fill="${muted}">${esc(st.label)}</text>` +
           `<text x="${x}" y="${rowY + 26}" font-size="24" font-weight="700" fill="${accent}">${esc(st.value)}<tspan dx="5" font-size="12" font-weight="400" fill="${rgb(fg)}">${esc(st.unit)}</tspan></text>` +
-          `<text x="${x}" y="${rowY + 42}" font-size="11" fill="${muted}">${esc(st.sub)}</text>`
+          `<text x="${x}" y="${rowY + 42}" font-size="11" fill="${muted}">${esc(st.sub)}</text></g>`
         );
       });
     } else {
@@ -321,20 +326,22 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
       topR.forEach((st, idx) => {
         const y = headerH + 30 + idx * 82;
         statsSvg.push(
+          `<g class="stat" style="animation-delay:${(0.75 + idx * 0.12).toFixed(2)}s">` +
           `<text x="${W - 28}" y="${y}" font-size="12" text-anchor="end" fill="${muted}">${esc(st.label)}</text>` +
           `<text x="${W - 188}" y="${y + 42}" font-size="40" font-weight="700" text-anchor="end" letter-spacing="-1" fill="${accent}">${esc(st.value)}</text>` +
           `<text x="${W - 180}" y="${y + 24}" font-size="13" fill="${rgb(fg)}">${esc(st.unit)}</text>` +
-          `<text x="${W - 180}" y="${y + 40}" font-size="11.5" fill="${muted}">${esc(st.sub)}</text>`
+          `<text x="${W - 180}" y="${y + 40}" font-size="11.5" fill="${muted}">${esc(st.sub)}</text></g>`
         );
       });
       const botL = [statItems[2], statItems[3]];
       botL.forEach((st, idx) => {
         const y = headerH + stageH - 146 + idx * 78;
         statsSvg.push(
+          `<g class="stat" style="animation-delay:${(0.92 + idx * 0.12).toFixed(2)}s">` +
           `<text x="28" y="${y}" font-size="12" fill="${muted}">${esc(st.label)}</text>` +
           `<text x="28" y="${y + 40}" font-size="38" font-weight="700" letter-spacing="-1" fill="${accent}">${esc(st.value)}</text>` +
           `<text x="${28 + String(st.value).length * 24 + 8}" y="${y + 24}" font-size="13" fill="${rgb(fg)}">${esc(st.unit)}</text>` +
-          `<text x="${28 + String(st.value).length * 24 + 8}" y="${y + 40}" font-size="11.5" fill="${muted}">${esc(st.sub)}</text>`
+          `<text x="${28 + String(st.value).length * 24 + 8}" y="${y + 40}" font-size="11.5" fill="${muted}">${esc(st.sub)}</text></g>`
         );
       });
     }
@@ -347,7 +354,52 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
     .join("");
   const totalH = headerH + stageH + footerH;
 
+  const animCSS = `
+    @keyframes waveRise {
+      0% { opacity: 0; transform: translateY(var(--ry, 14px)); }
+      60% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cellPop {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes statIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes peakGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+    .bar {
+      opacity: 0;
+      animation: waveRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bar.peak {
+      animation: waveRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, peakGlow 3.2s ease-in-out 2.2s infinite;
+    }
+    .cell {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cellPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stat {
+      opacity: 0;
+      animation: statIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .bar.peak, .cell, .stat {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+  `;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${totalH}" width="${W}" height="${totalH}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+  <style>${animCSS}</style>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${totalH - 1}" rx="12" fill="${rgb(bg)}" stroke="${border}"/>
   <text x="24" y="28" font-size="15" fill="${rgb(fg)}"><tspan font-weight="600">${nf.format(stats.total)}</tspan> contributions in the last year</text>
   <text x="${W - 24}" y="28" font-size="12" text-anchor="end" fill="${muted}">@${esc(USERNAME)}</text>
@@ -355,7 +407,7 @@ function renderSkylineSVG({ grid, stats, months, paletteName, dark, mode = "3d",
   ${parts.join("\n  ")}
   ${labels.join("\n  ")}
   ${statsSvg.join("\n  ")}
-  <text x="28" y="${legY}" font-size="11.5" fill="${muted}">Updated daily via GitHub Actions</text>
+  <text x="28" y="${legY}" font-size="11.5" fill="${muted}">${e > 0 ? "3D Skyline · Updated daily via GitHub Actions" : "2D Heat Map · Updated daily via GitHub Actions"}</text>
   <text x="${legX}" y="${legY}" font-size="11" fill="${muted}">Less</text>
   ${swatches}
   <text x="${legX + 26 + 5 * 14 + 4}" y="${legY}" font-size="11" fill="${muted}">More</text>
@@ -372,11 +424,19 @@ async function main() {
   const months = monthLabels(grid.cells, grid.weeks);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const lightPath = path.join(OUT_DIR, "skyline-light.svg");
-  const darkPath = path.join(OUT_DIR, "skyline-dark.svg");
-  fs.writeFileSync(lightPath, renderSkylineSVG({ grid, stats, months, paletteName: PALETTE, dark: false, mode: MODE, showStats: SHOW_STATS }));
-  fs.writeFileSync(darkPath, renderSkylineSVG({ grid, stats, months, paletteName: PALETTE, dark: true, mode: MODE, showStats: SHOW_STATS }));
-  console.log(`Saved ${lightPath} and ${darkPath} (${stats.total} contributions, palette=${PALETTE}, mode=${MODE})`);
+  const files = [
+    ["skyline-light.svg", { dark: false, mode: "3d" }],
+    ["skyline-dark.svg", { dark: true, mode: "3d" }],
+    ["skyline-2d-light.svg", { dark: false, mode: "2d" }],
+    ["skyline-2d-dark.svg", { dark: true, mode: "2d" }],
+  ];
+  for (const [name, opts] of files) {
+    fs.writeFileSync(
+      path.join(OUT_DIR, name),
+      renderSkylineSVG({ grid, stats, months, paletteName: PALETTE, showStats: SHOW_STATS, ...opts })
+    );
+  }
+  console.log(`Saved 4 animated SVGs (3D + 2D, light + dark) to ${OUT_DIR} (${stats.total} contributions, palette=${PALETTE})`);
 }
 
 main().catch((err) => {

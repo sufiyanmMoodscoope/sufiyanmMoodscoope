@@ -24,6 +24,15 @@
   </picture>
 </p>
 
+<details align="center">
+  <summary><sub><b>⇄ Switch to 2D Flat Heat Map</b></sub></summary>
+  <br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/skyline-2d-dark.svg" />
+    <img alt="sufiyanmMoodscoope's 2D Contribution Heat Map" src="./assets/skyline-2d-light.svg" width="100%" />
+  </picture>
+</details>
+
 ## 🛠️ Languages & Tools
 
 > ## Programming Languages
