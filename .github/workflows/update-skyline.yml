@@ -1,0 +1,44 @@
+name: Update Contribution Skyline
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # daily at midnight UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate-skyline.mjs"
+      - ".github/workflows/update-skyline.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate Contribution Skyline SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          PALETTE: github
+          MODE: 3d
+          SHOW_STATS: "true"
+          OUT_DIR: assets
+        run: node scripts/generate-skyline.mjs
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/skyline-light.svg assets/skyline-dark.svg
+          git diff --staged --quiet || (git commit -m "chore: update contribution skyline" && git push)
